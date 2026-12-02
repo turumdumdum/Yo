@@ -1,3 +1,7 @@
+# Dependency updates. Pull requests go to the default branch (main).
+# Minor and patch updates are grouped into one pull request per ecosystem, so the weekly
+# run opens a few reviewable PRs instead of one per package. Major updates stay separate:
+# they can break things and need their own check.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -5,7 +9,32 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  # Base images of the self-host containers (deploy/Dockerfile.*).
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule:
+      interval: weekly
+    groups:
+      docker-images:
+        update-types: [minor, patch]
+
+  # Supabase, Postgres and mail images pinned in deploy/docker-compose.yml.
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule:
+      interval: weekly
+    groups:
+      compose-images:
+        update-types: [minor, patch]
