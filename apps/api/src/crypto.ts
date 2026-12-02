@@ -13,7 +13,7 @@ const toHex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toStri
 
 /** Imports a base64 32-byte key, or throws with a message that names the variable. */
 export async function importEncryptionKey(base64: string): Promise<CryptoKey> {
-  let raw: Uint8Array;
+  let raw: Uint8Array<ArrayBuffer>;
   try {
     raw = fromB64(base64.trim());
   } catch {

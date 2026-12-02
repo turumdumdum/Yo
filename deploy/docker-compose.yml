@@ -31,7 +31,7 @@ services:
       retries: 20
 
   auth:
-    image: supabase/gotrue:v2.197.0
+    image: supabase/gotrue:v2.199.0
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -94,7 +94,7 @@ services:
       PGRST_APP_SETTINGS_JWT_EXP: ${JWT_EXPIRY:-3600}
 
   storage:
-    image: supabase/storage-api:v1.89.12
+    image: supabase/storage-api:v1.98.7
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -172,7 +172,7 @@ services:
   # Local mail catcher so sign-up and invitations work without a real SMTP server.
   # Turned on by COMPOSE_PROFILES=local-mail in deploy/.env; inbox at http://localhost:8025.
   mail:
-    image: axllent/mailpit:v1.27
+    image: axllent/mailpit:v1.34
     profiles: ["local-mail"]
     restart: unless-stopped
     environment:

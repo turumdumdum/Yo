@@ -7,7 +7,7 @@ same way.
 ## 1. Requirements
 
 - Docker with Docker Compose.
-- Node.js 22 or later, only to run `deploy/init.mjs` once (no packages needed).
+- Node.js 26 or later, only to run `deploy/init.mjs` once (no packages needed).
 - For real use: a domain, a TLS reverse proxy (Caddy, Traefik, nginx, a load balancer) and an
   SMTP server for sign-up confirmations and invitations.
 

@@ -48,7 +48,7 @@ docs/              architecture notes, self-host guide
 
 ## Development
 
-Requires Node 22+, pnpm 10+ and a Supabase project with the migrations from `supabase/migrations/` applied.
+Requires Node 26+ (LTS), pnpm 10+ and a Supabase project with the migrations from `supabase/migrations/` applied.
 
 ```bash
 pnpm install

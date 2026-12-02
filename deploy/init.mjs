@@ -4,7 +4,7 @@
 //   node deploy/init.mjs https://vendors.example.com
 //
 // Never overwrites an existing deploy/.env: the secrets in it encrypt and sign your data.
-// Works on Windows, macOS and Linux with Node 22 or later; no packages needed.
+// Works on Windows, macOS and Linux with Node 26 or later; no packages needed.
 import { createHmac, randomBytes } from 'node:crypto';
 import { existsSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
