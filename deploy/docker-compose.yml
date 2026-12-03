@@ -10,7 +10,7 @@ name: vendor-intake
 
 services:
   db:
-    image: supabase/postgres:17.6.1.136
+    image: supabase/postgres:17.12.0.005
     restart: unless-stopped
     command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
     environment:
@@ -94,7 +94,7 @@ services:
       PGRST_APP_SETTINGS_JWT_EXP: ${JWT_EXPIRY:-3600}
 
   storage:
-    image: supabase/storage-api:v1.98.7
+    image: supabase/storage-api:v1.101.1
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
@@ -124,7 +124,7 @@ services:
 
   # One-shot: applies supabase/migrations, then exits.
   migrate:
-    image: supabase/postgres:17.6.1.136
+    image: supabase/postgres:17.12.0.005
     depends_on:
       auth: { condition: service_healthy }
       storage: { condition: service_healthy }
