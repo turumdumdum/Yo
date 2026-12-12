@@ -14,7 +14,7 @@
     "@anthropic-ai/sdk": "^1.16.0",
     "@app/shared": "workspace:*",
     "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.23",
+    "hono": "^5.0.0",
     "nodemailer": "^10.6.3"
   },
   "devDependencies": {
